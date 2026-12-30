@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal Resolution of Question 7.1 on Nontrivial Cycle-Wilf Equivalence (arXiv:2612.29990) in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5) affirmative resolution of Question 7.1 of
+    Sergi Elizalde, Jeremy Quail, and Puck Rombach (arXiv:2612.29990, Cycle-avoidance in
+    permutations), proving Arxiv2612_29990.nontrivial_equivalence (canonical unescaped Palomar
+    namespace wrapper for the exact statement Arxiv.«2612.29990».nontrivial_equivalence over the
+    verbatim definition CycleContains from google-deepmind/formal-conjectures,
+    FormalConjectures/Arxiv/2612.29990/CycleWilf.lean). Question 7.1 asks whether there exist
+    cycle-Wilf equivalent permutation patterns not related by inverse or reverse-complement
+    symmetries. CycleWilf/Core.lean proves unconditionally for every m >= 1 and every single-cycle
+    permutation alpha on Fin m that the direct-sum patterns (1) + alpha and (1) + alpha^{rc} are
+    cycle-Wilf equivalent for all n : Nat via an explicit cycle-support-preserving involution
+    Phi n : Perm n -> Perm n: for any permutation with at least two cycles, let C_0 be the cycle
+    containing 0 and m* = min(Fin n \ C_0); conjugating by the block-reversing involution g that
+    fixes C_0^{< m*}, reverses order on C_0^{> m*}, and reverses order on every cycle C != C_0
+    preserves all cycle supports and bijectively maps (1) + alpha avoiders to (1) + alpha^{rc}
+    avoiders. Instantiating at k = 6 with sigma = (1)(2 3 4 6 5) and tau = (1)(2 3 6 5 4) proves
+    Arxiv2612_29990.nontrivial_equivalence in CycleWilf.lean / Solution.lean with zero sorry, zero
+    native_decide, and only the standard axioms [propext, Classical.choice, Quot.sound].
+    CycleWilf/Core.lean additionally proves the infinite family for all k >= 6 and all four minimal
+    k = 6 pairs (outside the single Comparator-checked theorem in Challenge.lean).
+  authors:
+    - "Chapman Voris"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Chapman Voris"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05A19"]
+
+sources:
+  - title: "Cycle-avoidance in permutations"
+    authors: ["Sergi Elizalde", "Jeremy Quail", "Puck Rombach"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:2612.29990"
+    note: >-
+      Introduces cycle-containment and cycle-Wilf equivalence for permutations and poses
+      Question 7.1 (page 32), asking whether nontrivial cycle-Wilf equivalent pattern pairs exist.
+      This repository resolves Question 7.1 in the affirmative.
+  - title: "Formal Conjectures: Arxiv/2612.29990/CycleWilf.lean"
+    authors: ["The Formal Conjectures Authors"]
+    type: "software"
+    relationship: "other"
+    identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2612.29990/CycleWilf.lean"
+    license: "Apache-2.0"
+    note: >-
+      Supplies the verbatim Lean 4 definition Arxiv.«2612.29990».CycleContains and open theorem
+      statement Arxiv.«2612.29990».nontrivial_equivalence proved unconditionally in this repository.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      Reproduces Arxiv.«2612.29990».CycleContains and Arxiv.«2612.29990».nontrivial_equivalence
+      verbatim from FormalConjectures/Arxiv/2612.29990/CycleWilf.lean (Apache-2.0) under the
+      canonical unescaped namespace Arxiv2612_29990.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + AXIOM-OMEGA"
+  tool_setup: >-
+    Candidate nontrivial cycle-Wilf pairs at k = 6 were discovered via exhaustive C99 permutation
+    enumeration (k = 3..6, n <= 10), inspiring the general cycle-support-preserving involution
+    proof for (1) + alpha ~ (1) + alpha^{rc}. The core Lean 4.36.0 proof (CycleWilf/Core.lean)
+    was developed and verified locally with lean v4.36.0, and the Mathlib v4.36.0 Comparator
+    bridge (Challenge.lean / CycleWilf.lean / Solution.lean) is verified by Palomar's full
+    reusable submission workflow (Lean kernel + con-ron + nanoda).
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies the single sealed declaration Arxiv2612_29990.nontrivial_equivalence in Lean 4
+    v4.36.0 (Challenge.lean / Solution.lean / comparator.json), matching upstream
+    Arxiv.«2612.29990».nontrivial_equivalence in FormalConjectures/Arxiv/2612.29990/CycleWilf.lean
+    verbatim over Mathlib. All non-Challenge Lean modules compile with zero sorry, zero
+    native_decide, and exclusively Lean 4's three standard axioms
+    [propext, Classical.choice, Quot.sound]. Challenge.lean contains the single intentional sorry
+    stub defining the Palomar Comparator audit surface. Additional theorems in CycleWilf/Core.lean
+    (all k >= 6 infinite family and all four minimal k = 6 pairs) are formally verified in Lean
+    4.36.0 alongside the main Comparator target.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
