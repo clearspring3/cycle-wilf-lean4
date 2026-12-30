@@ -50,9 +50,9 @@ private theorem strictMono_iff_core {k n : ℕ} (f : Fin k → Fin n) :
     StrictMono f ↔ CycleWilfEquivalence.StrictMonoFin f := by
   constructor
   · intro hf i j hij
-    exact hf (Fin.lt_iff_val_lt_val.mpr hij)
+    exact hf (Fin.lt_def.mpr hij)
   · intro hf i j hij
-    exact Fin.lt_iff_val_lt_val.mpr (hf i j (Fin.lt_iff_val_lt_val.mp hij))
+    exact Fin.lt_def.mpr (hf i j (Fin.lt_def.mp hij))
 
 private theorem cycleContains_iff_core {n k : ℕ}
     (π : Equiv.Perm (Fin n)) (σ : Equiv.Perm (Fin k)) :
@@ -116,7 +116,7 @@ theorem nontrivial_equivalence :
         have heq := CycleWilfEquivalence.avoids_one_oplus_singleCycle
           CycleWilfEquivalence.alpha1 CycleWilfEquivalence.alpha1_isSingleCycle n (toCorePerm π)
         have hres := heq.mp hπc
-        simpa only [phiPerm, τ, toCore_ofCore] using hres
+        simpa only [phiPerm, τ, toCore_ofCore, CycleWilfEquivalence.tau1] using hres
       · intro hπ'
         refine ⟨phiPerm n π', ?_, phiPerm_involutive n π'⟩
         change ¬ CycleContains (phiPerm n π') σ
@@ -129,7 +129,7 @@ theorem nontrivial_equivalence :
           (CycleWilfEquivalence.Phi n (toCorePerm π'))
         rw [CycleWilfEquivalence.Phi_involutive] at heq
         have hres := heq.mpr hπ'c
-        simpa only [phiPerm, σ, toCore_ofCore] using hres
+        simpa only [phiPerm, σ, toCore_ofCore, CycleWilfEquivalence.sigma1] using hres
     rw [← himg, Set.ncard_image_of_injective _ (phiPerm_injective n)]
   · intro h
     have h4 := congrArg (fun p : Equiv.Perm (Fin 6) => (p ⟨4, by omega⟩).val) h
@@ -140,7 +140,7 @@ theorem nontrivial_equivalence :
   · intro h
     have h0 := congrArg (fun p : Equiv.Perm (Fin 6) => (p ⟨0, by omega⟩).val) h
     have hlhs : (τ ⟨0, by omega⟩).val = 0 := rfl
-    have hrhs : ((Fin.revPerm * σ * Fin.revPerm) ⟨0, by omega⟩).val = 1 := by
+    have hrhs : (((Fin.revPerm * σ * Fin.revPerm : Equiv.Perm (Fin 6)) ⟨0, by omega⟩).val) = 1 := by
       simp only [Equiv.Perm.mul_apply, Fin.revPerm_apply]
       rfl
     rw [hlhs, hrhs] at h0
@@ -148,7 +148,7 @@ theorem nontrivial_equivalence :
   · intro h
     have h0 := congrArg (fun p : Equiv.Perm (Fin 6) => (p ⟨0, by omega⟩).val) h
     have hlhs : (τ ⟨0, by omega⟩).val = 0 := rfl
-    have hrhs : ((Fin.revPerm * σ⁻¹ * Fin.revPerm) ⟨0, by omega⟩).val = 2 := by
+    have hrhs : (((Fin.revPerm * σ⁻¹ * Fin.revPerm : Equiv.Perm (Fin 6)) ⟨0, by omega⟩).val) = 2 := by
       simp only [Equiv.Perm.mul_apply, Fin.revPerm_apply, Equiv.Perm.inv_def]
       rfl
     rw [hlhs, hrhs] at h0
