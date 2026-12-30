@@ -34,11 +34,19 @@ classification:
   msc2020: ["05A05", "05A19"]
 
 sources:
+  - title: "Cycle-support-preserving involution proof of nontrivial cycle-Wilf equivalence for (1) + alpha ~ (1) + alpha^{rc}"
+    authors: ["Chapman Voris"]
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of the cycle-support-preserving involution Phi_n proving that (1) + alpha
+      and (1) + alpha^{rc} are cycle-Wilf equivalent for every single-cycle pattern alpha and every
+      n, resolving Question 7.1 of arXiv:2612.29990 in the affirmative with minimal witness k = 6.
   - title: "Cycle-avoidance in permutations"
     authors: ["Sergi Elizalde", "Jeremy Quail", "Puck Rombach"]
     type: "article"
     relationship: "background"
-    identifier: "arXiv:2612.29990"
+    id: "arXiv:2612.29990"
     note: >-
       Introduces cycle-containment and cycle-Wilf equivalence for permutations and poses
       Question 7.1 (page 32), asking whether nontrivial cycle-Wilf equivalent pattern pairs exist.
@@ -47,7 +55,7 @@ sources:
     authors: ["The Formal Conjectures Authors"]
     type: "software"
     relationship: "other"
-    identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2612.29990/CycleWilf.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2612.29990/CycleWilf.lean"
     license: "Apache-2.0"
     note: >-
       Supplies the verbatim Lean 4 definition Arxiv.«2612.29990».CycleContains and open theorem
